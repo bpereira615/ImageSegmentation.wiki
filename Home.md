@@ -41,7 +41,9 @@ Create a graph node representation for a pixel. To do this, create a class named
 For the purposes of this assignment, the neighborhood of a pixel are its right, left, up and down neighbors. So your graph should, in general, have vertices of degree 4 with the exception of those on the image edges which will be of degree 3, and the corners (4 of them) of degree 2.
 
 You should now create a variation on Kruskal's algorithm that includes an additional condition on merges (partition unions) -- namely it checks the condition:
+
 > Diff(A u B) <= Min(Diff(A), Diff(B)) + K/(|A| + |B|)
+
 and only allows the merge if this condition is true. Diff(A) is a tuple which represents the difference between the minimum and maximum of each component (byte) of all the pixel values in the graph component A, |A| means the size (number of vertices) in A, and K is a constant explained below.
 
 Note that K is a "tuning parameter." You should now write a new version of Kruskal called Segmenter. Segmenter is identical to Kruskal except that when you get to the point of merging two spanning components, if the condition is not satisfied, you do not do the merge. The result of this new algorithm will be a spanning forest represented as a list of edges. Each connected component of the forest will be a portion of the original image that has a consistent appearance.
